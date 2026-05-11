@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
-import { Pin, PinOff, Settings } from "lucide-react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { Pin, PinOff, Settings, Clock } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 interface ToolbarProps {
@@ -10,18 +11,24 @@ interface ToolbarProps {
 
 export function Toolbar({ activeProviderName, isPinned, onTogglePin }: ToolbarProps) {
   const handleOpenSettings = () => {
-    invoke("open_settings").catch(() => {});
+    invoke("open_settings").catch(console.error);
+  };
+
+  const handleOpenHistory = () => {
+    invoke("open_history").catch(console.error);
+  };
+
+  const handleDragStart = (e: React.MouseEvent) => {
+    if (e.buttons === 1) {
+      getCurrentWindow().startDragging();
+    }
   };
 
   return (
-    <div
-      className="flex items-center gap-2 px-3 py-2.5 bg-white/80 border-b border-zinc-200/60 select-none"
-      data-tauri-drag-region
-    >
-      {/* drag region covers the whole bar */}
+    <div className="flex items-center gap-2 px-3 py-2.5 bg-white/80 border-b border-zinc-200/60 select-none">
       <span
-        className="text-[13px] font-semibold text-zinc-800 flex-1 pointer-events-none"
-        data-tauri-drag-region
+        className="text-[13px] font-semibold text-zinc-800 flex-1 cursor-default"
+        onMouseDown={handleDragStart}
       >
         Tiny Translator
       </span>
@@ -49,6 +56,15 @@ export function Toolbar({ activeProviderName, isPinned, onTogglePin }: ToolbarPr
         )}
       >
         {isPinned ? <Pin size={14} /> : <PinOff size={14} />}
+      </button>
+
+      <button
+        data-testid="history-btn"
+        onClick={handleOpenHistory}
+        title="翻译历史"
+        className="p-1.5 rounded-md text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 transition-colors cursor-pointer"
+      >
+        <Clock size={14} />
       </button>
 
       <button

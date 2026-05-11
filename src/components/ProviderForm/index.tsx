@@ -61,10 +61,6 @@ export function ProviderForm({ provider, onSave, onCancel }: ProviderFormProps) 
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <h2 className="text-[15px] font-semibold text-zinc-700">
-        {provider ? "编辑 Provider" : "新增 Provider"}
-      </h2>
-
       <div>
         <label htmlFor="name" className={labelClass}>
           名称

@@ -12,6 +12,7 @@ pub enum AppError {
     RequestFailed(String),
 
     #[error("Database error: {0}")]
+    #[allow(dead_code)]
     DbError(String),
 
     #[error("Store error: {0}")]

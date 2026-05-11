@@ -19,11 +19,11 @@ pub fn migrations() -> Vec<Migration> {
 // frontend via @tauri-apps/plugin-sql, which exposes `plugin:sql|execute`
 // and `plugin:sql|select` Tauri commands directly. No Rust commands needed.
 
-// ─── Pure logic helpers (unit-testable without DB) ───────────────────────────
-
+#[cfg(test)]
 use crate::models::history::HistoryEntry;
 
-pub fn apply_add_history(
+#[cfg(test)]
+fn apply_add_history(
     history: &mut Vec<HistoryEntry>,
     source: String,
     translation: String,
@@ -37,14 +37,16 @@ pub fn apply_add_history(
     });
 }
 
-pub fn apply_get_history(history: &[HistoryEntry]) -> Vec<HistoryEntry> {
+#[cfg(test)]
+fn apply_get_history(history: &[HistoryEntry]) -> Vec<HistoryEntry> {
     let mut sorted = history.to_vec();
     sorted.sort_by(|a, b| b.id.cmp(&a.id));
     sorted.truncate(50);
     sorted
 }
 
-pub fn apply_clear_history(history: &mut Vec<HistoryEntry>) {
+#[cfg(test)]
+fn apply_clear_history(history: &mut Vec<HistoryEntry>) {
     history.clear();
 }
 

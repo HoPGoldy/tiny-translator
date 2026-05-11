@@ -30,6 +30,15 @@
         "height": 500,
         "resizable": true,
         "visible": false
+      },
+      {
+        "label": "history",
+        "title": "翻译历史",
+        "url": "/history",
+        "width": 560,
+        "height": 520,
+        "resizable": true,
+        "visible": false
       }
     ],
     "security": {

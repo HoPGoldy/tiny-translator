@@ -1,22 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import Database from "@tauri-apps/plugin-sql";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Toolbar } from "../components/Toolbar";
 import { TranslateBox } from "../components/TranslateBox";
-import { HistoryPanel } from "../components/HistoryPanel";
-import type { Provider, HistoryEntry } from "../types";
-
-const DB_PATH = "sqlite:tiny-translator.db";
-
-async function getDb() {
-  return Database.load(DB_PATH);
-}
+import type { Provider } from "../types";
 
 export function Main() {
   const [providers, setProviders] = useState<Provider[]>([]);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [isPinned, setIsPinned] = useState(true);
-  const [selectedSource, setSelectedSource] = useState("");
 
   const activeProvider = providers.find((p) => p.is_active) ?? null;
 
@@ -27,33 +18,29 @@ export function Main() {
     } catch {}
   }, []);
 
-  const loadHistory = useCallback(async () => {
-    try {
-      const db = await getDb();
-      const rows = await db.select<HistoryEntry[]>(
-        "SELECT id, source, translation, created_at FROM history ORDER BY id DESC LIMIT 50",
-      );
-      setHistory(rows);
-    } catch {}
-  }, []);
-
   useEffect(() => {
     loadProviders();
-    loadHistory();
-  }, [loadProviders, loadHistory]);
+  }, [loadProviders]);
+
+  useEffect(() => {
+    const win = getCurrentWindow();
+    let unlisten: (() => void) | undefined;
+    win
+      .onFocusChanged(({ payload: focused }) => {
+        if (focused) loadProviders();
+      })
+      .then((fn) => {
+        unlisten = fn;
+      });
+    return () => {
+      unlisten?.();
+    };
+  }, [loadProviders]);
 
   const handleTogglePin = async () => {
     try {
       const newState = await invoke<boolean>("toggle_always_on_top");
       setIsPinned(newState);
-    } catch {}
-  };
-
-  const handleClearHistory = async () => {
-    try {
-      const db = await getDb();
-      await db.execute("DELETE FROM history");
-      setHistory([]);
     } catch {}
   };
 
@@ -64,8 +51,7 @@ export function Main() {
         isPinned={isPinned}
         onTogglePin={handleTogglePin}
       />
-      <TranslateBox initialValue={selectedSource} onHistoryAdd={loadHistory} />
-      <HistoryPanel entries={history} onSelect={setSelectedSource} onClear={handleClearHistory} />
+      <TranslateBox />
     </div>
   );
 }

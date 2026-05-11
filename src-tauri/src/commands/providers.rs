@@ -73,7 +73,8 @@ pub async fn delete_provider(app: tauri::AppHandle, id: String) -> AppResult<Vec
 
 // ─── Pure logic helpers (testable without AppHandle) ─────────────────────────
 
-pub fn apply_save_provider(providers: &mut Vec<Provider>, mut provider: Provider) -> Vec<Provider> {
+#[cfg(test)]
+fn apply_save_provider(providers: &mut Vec<Provider>, mut provider: Provider) -> Vec<Provider> {
     if provider.is_active {
         for p in providers.iter_mut() {
             p.is_active = false;
@@ -90,7 +91,8 @@ pub fn apply_save_provider(providers: &mut Vec<Provider>, mut provider: Provider
     providers.clone()
 }
 
-pub fn apply_delete_provider(providers: &mut Vec<Provider>, id: &str) -> Vec<Provider> {
+#[cfg(test)]
+fn apply_delete_provider(providers: &mut Vec<Provider>, id: &str) -> Vec<Provider> {
     providers.retain(|p| p.id != id);
     providers.clone()
 }

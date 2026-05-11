@@ -28,6 +28,20 @@ pub async fn open_settings(app: tauri::AppHandle) -> AppResult<()> {
     Ok(())
 }
 
+/// Opens the history window (creates if not visible).
+#[tauri::command]
+pub async fn open_history(app: tauri::AppHandle) -> AppResult<()> {
+    if let Some(history_window) = app.get_webview_window("history") {
+        history_window
+            .show()
+            .map_err(|e| crate::error::AppError::RequestFailed(e.to_string()))?;
+        history_window
+            .set_focus()
+            .map_err(|e| crate::error::AppError::RequestFailed(e.to_string()))?;
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     // toggle_always_on_top returns bool — verified through integration test

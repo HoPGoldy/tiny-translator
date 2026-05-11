@@ -5,7 +5,7 @@ mod models;
 use commands::{
     providers::{delete_provider, get_providers, save_provider},
     translate::translate,
-    window::{open_settings, toggle_always_on_top},
+    window::{open_history, open_settings, toggle_always_on_top},
 };
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -25,6 +25,7 @@ pub fn run() {
             delete_provider,
             toggle_always_on_top,
             open_settings,
+            open_history,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
