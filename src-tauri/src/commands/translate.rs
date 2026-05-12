@@ -43,9 +43,12 @@ pub fn build_prompt(text: &str, is_chinese: bool) -> String {
     };
     format!(
         r#"You are a professional translator. {direction}.
-- Strictly follow Markdown format in the translation.
-- Return ONLY valid JSON with no markdown code blocks:
-{{"translation": "...", "vocabulary": []}}
+- Return ONLY valid JSON, no markdown code blocks, no extra text.
+- The "vocabulary" array must list key words/phrases from the source text.
+- Each item: {{"source": "<original word/phrase>", "target": "<translated word/phrase>", "pos": "<中文词性，如：名词、动词、动词短语、时间短语>"}}
+- The "pos" field MUST always be written in Chinese.
+- Format:
+{{"translation": "...", "vocabulary": [{{"source": "...", "target": "...", "pos": "..."}}]}}
 
 Text to translate:
 {text}"#

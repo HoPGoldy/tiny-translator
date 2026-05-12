@@ -2,8 +2,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct VocabItem {
-    pub word: String,
-    pub meaning: String,
+    pub source: String,
+    pub target: String,
+    pub pos: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -30,8 +31,9 @@ mod tests {
         let resp = TranslationResponse {
             translation: "Hello".to_string(),
             vocabulary: vec![VocabItem {
-                word: "Hello".to_string(),
-                meaning: "你好".to_string(),
+                source: "Hello".to_string(),
+                target: "你好".to_string(),
+                pos: "感叹词".to_string(),
             }],
         };
         let json = serde_json::to_string(&resp).unwrap();

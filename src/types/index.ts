@@ -8,8 +8,9 @@ export interface Provider {
 }
 
 export interface VocabItem {
-  word: string;
-  meaning: string;
+  source: string;
+  target: string;
+  pos: string;
 }
 
 export interface TranslationResponse {

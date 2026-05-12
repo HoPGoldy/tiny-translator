@@ -53,7 +53,23 @@ export function TranslateBox({ onHistoryAdd, initialValue = "" }: TranslateBoxPr
           </span>
         )}
         {error && <span className="text-red-500 text-xs">{error}</span>}
-        {!isLoading && !error && result && <span className="translation-text">{result.translation}</span>}
+        {!isLoading && !error && result && (
+          <>
+            <span className="translation-text">{result.translation}</span>
+            {result.vocabulary.length > 0 && (
+              <div className="mt-3 pt-3 border-t border-indigo-200/60 flex flex-col gap-1.5">
+                {result.vocabulary.map((item, i) => (
+                  <div key={i} className="flex items-baseline gap-2 text-xs">
+                    <span className="font-medium text-indigo-800">{item.source}</span>
+                    <span className="text-indigo-400">→</span>
+                    <span className="text-indigo-700">{item.target}</span>
+                    <span className="text-indigo-400/70 ml-auto shrink-0">{item.pos}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
         {!isLoading && !error && !result && (
           <span className="text-indigo-300 text-xs">翻译结果将显示在这里</span>
         )}
