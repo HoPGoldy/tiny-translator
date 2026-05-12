@@ -45,7 +45,7 @@ export function Main() {
   };
 
   return (
-    <div className="w-120 flex flex-col bg-white/95 backdrop-blur-xl rounded-xl border border-zinc-200/60 shadow-2xl overflow-hidden">
+    <div className="w-120 flex flex-col bg-white/95 backdrop-blur-xl rounded-xl border border-zinc-200/60 overflow-hidden">
       <Toolbar
         activeProviderName={activeProvider?.name ?? null}
         isPinned={isPinned}
