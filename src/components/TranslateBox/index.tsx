@@ -69,7 +69,7 @@ export function TranslateBox({ onHistoryAdd, initialValue = "" }: TranslateBoxPr
           {error && <span className="text-red-500 text-xs">{error}</span>}
           {!isLoading && !error && result && (
             <>
-              <span className="translation-text">{result.translation}</span>
+              <span className="translation-text whitespace-pre-wrap">{result.translation}</span>
               {result.vocabulary.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-indigo-200/60 flex flex-col gap-1.5">
                   {result.vocabulary.map((item, i) => (
