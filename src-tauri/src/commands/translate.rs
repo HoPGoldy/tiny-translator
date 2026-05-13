@@ -44,7 +44,9 @@ pub fn build_prompt(text: &str, is_chinese: bool) -> String {
     format!(
         r#"You are a professional translator. {direction}.
 - Return ONLY valid JSON, no markdown code blocks, no extra text.
-- The "vocabulary" array must list key words/phrases from the source text.
+- The "vocabulary" array should ONLY include words or phrases at CET-4 level or above (i.e., not everyday basic words). Skip common words like "now", "let", "make", "get", articles, prepositions, and other elementary vocabulary.
+- Only include idiomatic phrases or collocations worth noting as a whole unit (e.g. "have a complete picture"). Do NOT split sentences into every individual word.
+- Keep the list concise: typically 2–5 items, maximum 8.
 - Each item: {{"source": "<original word/phrase>", "target": "<translated word/phrase>", "pos": "<中文词性，如：名词、动词、动词短语、时间短语>"}}
 - The "pos" field MUST always be written in Chinese.
 - Format:
