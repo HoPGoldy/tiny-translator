@@ -45,21 +45,23 @@ export function TranslateBox({ onHistoryAdd, initialValue = "" }: TranslateBoxPr
   const showResult = isLoading || !!error || !!result;
 
   return (
-    <div className="flex flex-col gap-2 p-3">
+    <div className="flex flex-col">
       <textarea
         ref={textareaRef}
         rows={1}
-        className="w-full max-h-50 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-[13px] text-zinc-800 placeholder:text-zinc-400 resize-none outline-none transition-colors focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100 leading-relaxed overflow-y-hidden"
+        className="w-full max-h-50 px-3 py-2.5 text-[13px] text-zinc-800 placeholder:text-zinc-400 resize-none outline-none leading-relaxed overflow-y-hidden bg-white"
         placeholder="输入要翻译的文本..."
         value={input}
         onChange={handleInputChange}
       />
 
       {showResult && (
-        <div
-          data-testid="translation-output"
-          className="max-h-75 rounded-lg border border-indigo-100 bg-indigo-50/60 px-3 py-2.5 text-[13px] text-indigo-900 leading-relaxed overflow-y-auto"
-        >
+        <>
+          <div className="border-t border-zinc-200/80" />
+          <div
+            data-testid="translation-output"
+            className="max-h-75 px-3 py-2.5 text-[13px] text-indigo-900 leading-relaxed overflow-y-auto bg-zinc-50"
+          >
           {isLoading && (
             <span className="flex items-center gap-1.5 text-zinc-400" data-testid="loading-spinner">
               <Loader2 size={13} className="animate-spin" />
@@ -85,6 +87,7 @@ export function TranslateBox({ onHistoryAdd, initialValue = "" }: TranslateBoxPr
             </>
           )}
         </div>
+        </>
       )}
     </div>
   );
