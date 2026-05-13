@@ -62,31 +62,31 @@ export function TranslateBox({ onHistoryAdd, initialValue = "" }: TranslateBoxPr
             data-testid="translation-output"
             className="max-h-75 px-3 py-2.5 text-[13px] text-indigo-900 leading-relaxed overflow-y-auto bg-zinc-50"
           >
-          {isLoading && (
-            <span className="flex items-center gap-1.5 text-zinc-400" data-testid="loading-spinner">
-              <Loader2 size={13} className="animate-spin" />
-              <span className="text-xs">翻译中...</span>
-            </span>
-          )}
-          {error && <span className="text-red-500 text-xs">{error}</span>}
-          {!isLoading && !error && result && (
-            <>
-              <span className="translation-text whitespace-pre-wrap">{result.translation}</span>
-              {result.vocabulary.length > 0 && (
-                <div className="mt-3 pt-3 border-t border-indigo-200/60 flex flex-col gap-1.5">
-                  {result.vocabulary.map((item, i) => (
-                    <div key={i} className="flex items-baseline gap-2 text-xs">
-                      <span className="font-medium text-indigo-800">{item.source}</span>
-                      <span className="text-indigo-400">→</span>
-                      <span className="text-indigo-700">{item.target}</span>
-                      <span className="text-indigo-400/70 ml-auto shrink-0">{item.pos}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
+            {isLoading && (
+              <span className="flex items-center gap-1.5 text-zinc-400" data-testid="loading-spinner">
+                <Loader2 size={13} className="animate-spin" />
+                <span className="text-xs">翻译中...</span>
+              </span>
+            )}
+            {error && <span className="text-red-500 text-xs">{error}</span>}
+            {!isLoading && !error && result && (
+              <>
+                <span className="translation-text whitespace-pre-wrap">{result.translation}</span>
+                {result.vocabulary.length > 0 && (
+                  <div className="mt-3 pt-3 border-t border-indigo-200/60 flex flex-col gap-1.5">
+                    {result.vocabulary.map((item, i) => (
+                      <div key={i} className="flex items-baseline gap-2 text-xs">
+                        <span className="font-medium text-indigo-800">{item.source}</span>
+                        <span className="text-indigo-400">→</span>
+                        <span className="text-indigo-700">{item.target}</span>
+                        <span className="text-indigo-400/70 ml-auto shrink-0">{item.pos}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </>
       )}
     </div>

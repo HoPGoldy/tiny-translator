@@ -9,7 +9,11 @@ import type { Provider } from "../types";
 export function Main() {
   const [providers, setProviders] = useState<Provider[]>([]);
   const [isPinned, setIsPinned] = useState(true);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const isToolbarVisible = isFocused || isHovered;
 
   const activeProvider = providers.find((p) => p.is_active) ?? null;
 
@@ -29,6 +33,7 @@ export function Main() {
     let unlisten: (() => void) | undefined;
     win
       .onFocusChanged(({ payload: focused }) => {
+        setIsFocused(focused);
         if (focused) loadProviders();
       })
       .then((fn) => {
@@ -44,8 +49,8 @@ export function Main() {
     if (!el) return;
     const win = getCurrentWindow();
     const observer = new ResizeObserver(() => {
-      const h = el.getBoundingClientRect().height;
-      win.setSize(new LogicalSize(480, Math.ceil(h)));
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      win.setSize(new LogicalSize(480, h));
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -62,13 +67,16 @@ export function Main() {
     <div
       ref={containerRef}
       className="w-120 flex flex-col bg-white/95 backdrop-blur-xl rounded-xl border border-zinc-200/60 overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
+      <TranslateBox />
       <Toolbar
         activeProviderName={activeProvider?.name ?? null}
         isPinned={isPinned}
         onTogglePin={handleTogglePin}
+        isVisible={isToolbarVisible}
       />
-      <TranslateBox />
     </div>
   );
 }
