@@ -88,6 +88,18 @@ cd src-tauri && cargo test
 
 ---
 
+## 更新应用图标
+
+1. 准备一张 **1024×1024 px** 的 PNG 图片（建议主体带透明背景），放到项目根目录，命名为 `app-icon.png`
+2. 执行以下命令自动生成所有平台所需尺寸：
+   ```bash
+   npm run tauri icon app-icon.png
+   ```
+   生成结果会覆盖 `src-tauri/icons/` 下的所有图标文件
+3. 生成完毕后 `app-icon.png` 可删除，重新构建即可生效
+
+---
+
 ## 构建生产包
 
 ```bash
